@@ -1,0 +1,6 @@
+{
+  "identifier": "main",
+  "description": "Local manager window",
+  "windows": ["main"],
+  "permissions": ["core:default", "dialog:allow-open", "dialog:allow-ask"]
+}

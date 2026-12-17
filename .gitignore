@@ -1,0 +1,57 @@
+# Node, Vite and TypeScript
+node_modules/
+/dist/
+.vite/
+*.tsbuildinfo
+coverage/
+*.log
+
+# Rust, Tauri and packaged apps
+/src-tauri/target/
+/src-tauri/gen/schemas/
+/releases/
+*.app/
+*.dmg
+*.app.tar.gz
+*.app.tar.gz.sig
+
+# Local configuration and signing material
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+*.p8
+*.ppk
+*.mobileprovision
+id_rsa
+id_ed25519
+.pgpass
+imported-accounts.json
+/SSH Keys/
+
+# Local databases and backups
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.dump
+*.archive.gz
+*.sql.gz
+*.bak
+*.bak-*
+/backups/
+/Deployment Backup/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
