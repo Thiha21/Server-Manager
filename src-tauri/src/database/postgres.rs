@@ -1,8 +1,18 @@
-use super::*;
+use crate::backup::{backup_dir, stamp, valid_stamp};
+use crate::process::{run_cmd, run_from_file, run_to_file};
+use crate::servers::kind_of;
+use crate::ssh::{ssh_login, ssh_mux_opts};
+use crate::storage::{log_activity, Store};
+use crate::{err, Result};
+use serde::Deserialize;
+use std::fs;
+use std::process::Command;
+use tauri::State;
+
 use std::io::Read;
 
 #[derive(Deserialize)]
-pub(super) struct Pg {
+pub(crate) struct Pg {
     host: String,
     port: u16,
     user: String,
@@ -57,7 +67,7 @@ fn archive(f: &mut fs::File) -> Result<()> {
     f.rewind().map_err(err)
 }
 #[tauri::command]
-pub(super) async fn postgres_action(
+pub(crate) async fn postgres_action(
     store: State<'_, Store>,
     id: i64,
     service: String,
@@ -127,7 +137,7 @@ pub(super) async fn postgres_action(
     result
 }
 #[tauri::command]
-pub(super) fn postgres_backups(id: i64, service: String, cfg: Pg) -> Result<Vec<String>> {
+pub(crate) fn postgres_backups(id: i64, service: String, cfg: Pg) -> Result<Vec<String>> {
     cfg.command("backup", "")?;
     let dir = backup_dir(&cfg.backup, &format!("postgres-{id}"), &service)?.join(&cfg.database);
     if !dir.exists() {
@@ -188,7 +198,7 @@ fn postgres_roundtrip() {
         let o = shell(format!(
             "docker exec {} psql -U postgres -At -d {db} -c {}",
             cfg.container,
-            quote(sql)
+            crate::process::quote(sql)
         ))
         .output()
         .unwrap();
