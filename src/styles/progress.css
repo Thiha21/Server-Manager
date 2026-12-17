@@ -1,0 +1,55 @@
+.progress {
+  padding: 10px 18px 14px;
+}
+.progress small {
+  display: block;
+  margin-top: 6px;
+  color: var(--progress-text);
+}
+.track {
+  position: relative;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--track);
+  overflow: hidden;
+}
+.track i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.track .done {
+  left: 0;
+  background: var(--warn);
+  transition: width 0.4s ease;
+}
+.track .active {
+  background: linear-gradient(90deg, #ffd27a, #ffbf4d, #ffd27a);
+  background-size: 200% 100%;
+  animation: pk-shimmer 1.2s linear infinite;
+  transition: left 0.4s ease;
+}
+.track .active.wide {
+  left: 0;
+  width: 35%;
+  animation: pk-slide 1.4s ease-in-out infinite alternate;
+}
+@keyframes pk-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes pk-slide {
+  from {
+    left: 0;
+  }
+  to {
+    left: 65%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track .active,
+  .track .active.wide {
+    animation: none;
+  }
+}

@@ -1,0 +1,35 @@
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.themes {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.themes button {
+  width: 30px;
+  height: 26px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+}
+.themes button:hover {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+.themes button.on {
+  background: var(--surface);
+  color: var(--focus);
+  box-shadow: 0 0 0 1px var(--border);
+}
+/* While a dialog is open, only the dialog scrolls, not the page behind it. */
+html:has(dialog[open]),
+body:has(dialog[open]) {
+  overflow: hidden;
+}

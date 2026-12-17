@@ -1,0 +1,157 @@
+dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 0;
+  width: 460px;
+  max-height: calc(100vh - 32px);
+  overflow: hidden;
+  max-width: calc(100vw - 32px);
+  box-shadow:
+    0 0 0 100vmax var(--overlay),
+    0 12px 60px var(--shadow);
+}
+label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  margin-top: 12px;
+}
+input {
+  padding: 8px;
+  border: 1px solid var(--input-border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 6px;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 16px 0;
+  min-width: 0;
+}
+legend {
+  font-size: 13px;
+}
+.check {
+  display: inline-flex;
+  margin-right: 8px;
+  align-items: center;
+}
+.check input {
+  margin: 0;
+}
+/* Inside a form box, labels are stacked; a checkbox label stays on one line. */
+.mq label.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+dialog form {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 32px);
+}
+.dlgHead {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 14px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.dlgHead h2 {
+  margin: 0;
+}
+.dlgHead .close {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+}
+.dlgHead .close:hover {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+.dlgBody {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px 24px 18px;
+}
+.dlgNote {
+  flex: none;
+  padding: 10px 24px 0;
+  border-top: 1px solid var(--border);
+}
+.dlgNote p {
+  margin: 0 0 8px;
+}
+dialog .foot {
+  flex: none;
+  padding: 14px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.danger {
+  color: var(--bad-fg);
+  border-color: var(--danger-border);
+  margin-right: auto;
+}
+.danger:hover {
+  background: var(--bad-bg);
+}
+.mq {
+  display: grid;
+  gap: 12px;
+  padding: 14px 18px;
+}
+.mq label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+}
+.mq textarea {
+  font:
+    13px ui-monospace,
+    Menlo,
+    monospace;
+  padding: 8px 10px;
+  border: 1px solid var(--input-border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  resize: vertical;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.row select,
+.row input {
+  flex: 1;
+  min-width: 0;
+}
+.row select {
+  text-overflow: ellipsis;
+}
+.row button {
+  flex: none;
+}
+.danger {
+  margin-right: 0;
+}
+dialog .foot .danger {
+  margin-right: auto;
+}

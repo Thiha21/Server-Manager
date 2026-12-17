@@ -1,0 +1,78 @@
+.files table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.files th,
+.files td {
+  text-align: left;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border-soft);
+  white-space: nowrap;
+}
+.files th {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 12px;
+}
+.files th:first-child,
+.files td:first-child {
+  width: 36px;
+  padding-left: 19px;
+}
+.files td:nth-child(2) {
+  width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.files .num {
+  text-align: right;
+}
+.files tbody tr:hover,
+.files tr.on {
+  background: var(--surface-hover);
+}
+.files .name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  height: auto;
+  text-align: left;
+}
+.files button.name {
+  font-weight: 550;
+}
+.files.dropping {
+  outline: 2px dashed var(--focus);
+  outline-offset: -4px;
+}
+.dropHint {
+  margin: 0 19px 10px;
+  padding: 12px;
+  text-align: center;
+  border-radius: 8px;
+  background: var(--surface-hover);
+  color: var(--focus);
+  font-weight: 600;
+}
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 0 19px 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.quick button {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 13px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.quick button.on {
+  border-color: var(--focus);
+  color: var(--focus);
+}

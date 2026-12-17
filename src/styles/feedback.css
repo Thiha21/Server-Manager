@@ -1,0 +1,80 @@
+.result {
+  margin: 12px 18px 16px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.result.ok {
+  color: var(--ok-fg);
+  background: var(--ok-bg);
+}
+.result.bad {
+  color: var(--bad-fg);
+  background: var(--bad-bg);
+}
+.result pre {
+  margin: 6px 0 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  max-height: 180px;
+}
+
+/* Confirmation popup (ConfirmDialog) */
+.confirmDlg {
+  width: 420px;
+}
+.confirmDlg::backdrop {
+  background: transparent;
+}
+.confirmBody {
+  padding: 20px 24px 8px;
+}
+.confirmBody h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+.confirmText {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.confirmText pre {
+  margin: 10px 0 0;
+  max-height: 160px;
+}
+.confirmDlg .foot {
+  justify-content: flex-end;
+}
+.confirmDlg .foot .danger {
+  margin-right: 0;
+}
+
+/* Result box with a copy button (OutputBox) */
+.outBox {
+  position: relative;
+}
+/* The button sits left of the box's own scroll bar, not on top of it. */
+.outBox pre {
+  padding-right: 62px;
+}
+.copyBtn {
+  position: absolute;
+  top: 8px;
+  right: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: var(--pre-text);
+  background: transparent;
+  border: 1px solid #ffffff33;
+  border-radius: 6px;
+  opacity: 0.75;
+}
+.copyBtn:hover {
+  opacity: 1;
+  background: #ffffff1f;
+}
